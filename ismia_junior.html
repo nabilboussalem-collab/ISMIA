@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسـمـيـة للصغار (ISMIA Junior) — تعلّم الحروف والكلمات</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo, Tajawal, Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cairo', 'system-ui', 'sans-serif'],
+                        body: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
+                        quran: ['Amiri', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #ecfdf5 100%);
+            color: #0f172a;
+        }
+        .font-display { font-family: 'Cairo', system-ui, sans-serif; }
+        .font-quran { font-family: 'Amiri', serif; }
+
+        .stage-enter { animation: stagePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes stagePop {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .shake { animation: shakeAnim 0.4s ease-in-out; }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+        .bounce-soft { animation: bounceSoft 1.8s infinite; }
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .card-3d {
+            box-shadow: 0 5px 0 rgba(14, 116, 144, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .card-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(14, 116, 144, 0.12);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <!-- اللوغو الرسمي المعتمد ISMIA مع dir="ltr" والمسار المصحح لحرف N -->
+                <div class="w-12 h-12 flex items-center justify-center bg-white rounded-2xl shadow-sm border border-slate-100 p-1 shrink-0">
+                    <svg class="w-full h-full" dir="ltr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار اسمية للصغار ISMIA Junior">
+                        <ellipse cx="50" cy="50" rx="36" ry="18" transform="rotate(-30 50 50)" stroke="#00A896" stroke-width="2.5" />
+                        <ellipse cx="50" cy="50" rx="36" ry="18" transform="rotate(30 50 50)" stroke="#0077C2" stroke-width="2.5" />
+                        <ellipse cx="50" cy="50" rx="36" ry="18" transform="rotate(85 50 50)" stroke="#FF9900" stroke-width="2.5" />
+                        <ellipse cx="50" cy="50" rx="36" ry="18" transform="rotate(-75 50 50)" stroke="#FF5533" stroke-width="2.5" />
+                        <circle cx="24" cy="35" r="3.5" fill="#00A896" />
+                        <circle cx="76" cy="35" r="3.5" fill="#0077C2" />
+                        <circle cx="50" cy="14" r="3" fill="#FF9900" />
+                        <circle cx="50" cy="86" r="3" fill="#FF5533" />
+                        <circle cx="28" cy="68" r="3" fill="#0077C2" />
+                        <circle cx="72" cy="68" r="3.5" fill="#FF9900" />
+                        <circle cx="16" cy="50" r="3.5" fill="#00A896" />
+                        <circle cx="84" cy="50" r="3" fill="#FF5533" />
+                        <path d="M35 74V26H44L56 58V26H65V74H56L44 42V74H35Z" fill="url(#N-grad)" />
+                        <defs>
+                            <linearGradient id="N-grad" x1="35" y1="26" x2="65" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0052CC" />
+                                <stop offset="50%" stop-color="#0077C2" />
+                                <stop offset="100%" stop-color="#00D2FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-base sm:text-xl leading-tight text-sky-900">
+                        اسـمـيـة <span class="text-orange-500">للصغار</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-none">ISMIA Junior • هيا نسمّي ونلعب!</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Stars Pill -->
+                <div class="px-3 py-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-display font-extrabold text-xs sm:text-sm flex items-center gap-1">
+                    <span>⭐</span>
+                    <span id="header-stars">0</span>
+                </div>
+                <!-- Student Switch -->
+                <button type="button" id="btn-open-student"
+                    class="px-2.5 sm:px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border-2 border-emerald-200 hover:bg-emerald-100 transition active:scale-95 flex items-center gap-1 max-w-[155px] sm:max-w-[220px]">
+                    <span>🎒</span>
+                    <span id="header-student-label" class="truncate">تسجيل التلميذ</span>
+                </button>
+                <!-- About -->
+                <button type="button" id="btn-open-about"
+                    class="px-2.5 sm:px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border-2 border-amber-200 hover:bg-amber-100 transition active:scale-95 flex items-center gap-1">
+                    <span>📖</span>
+                    <span class="hidden sm:inline">عن المشروع</span>
+                </button>
+                <!-- Teacher / Researcher -->
+                <button type="button" id="btn-open-researcher"
+                    class="px-2.5 sm:px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-800 border-2 border-indigo-200 hover:bg-indigo-100 transition active:scale-95 flex items-center gap-1">
+                    <span>📊</span>
+                    <span class="hidden sm:inline">وضع المعلم</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+        <!-- 4 Primary Tracks -->
+        <div id="track-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <!-- Lessons Pills -->
+        <section class="bg-white/95 rounded-3xl border-2 border-sky-200 p-3.5 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="active-track-label" class="font-display font-extrabold text-sm text-sky-900"></span>
+                <span id="active-lesson-title" class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200"></span>
+            </div>
+            <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- Progress & 4-Stage Stepper -->
+        <section class="bg-white/95 rounded-3xl border-2 border-emerald-200 p-3.5 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+                <div class="flex-1 h-3.5 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-orange-400 via-amber-400 to-emerald-500 transition-all duration-300 rounded-full" style="width: 25%"></div>
+                </div>
+                <span id="live-timer" class="font-mono text-xs font-bold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1 rounded-xl">00:00</span>
+            </div>
+            <div id="stage-stepper" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </section>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-banner" class="hidden rounded-2xl border-2 px-4 py-3 text-sm sm:text-base font-display font-bold text-center transition"></div>
+
+        <!-- Stage Workspace -->
+        <div id="stage-container" class="space-y-4"></div>
+    </main>
+
+    <!-- Modal: Student Registration Gate -->
+    <div id="student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-emerald-300 space-y-4">
+            <div class="flex items-start justify-between border-b-2 border-slate-100 pb-3">
+                <div>
+                    <h2 class="font-display font-black text-xl text-sky-900 flex items-center gap-2">
+                        <span>🎒</span>
+                        <span>مرحباً يا بطل! عرّفنا بنفسك</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">اكتب اسمك وقسمك لنحفظ نجومك ونتائجك.</p>
+                </div>
+                <button type="button" id="btn-close-student" class="hidden w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <form id="student-form" class="space-y-3" novalidate>
+                <div>
+                    <label for="input-full-name" class="block text-sm font-display font-bold text-slate-700 mb-1">الاسم واللقب</label>
+                    <input id="input-full-name" type="text" required placeholder="مثال: سارة بن محمد"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-base font-bold bg-sky-50/40 focus:bg-white">
+                </div>
+                <div>
+                    <label for="input-student-class" class="block text-sm font-display font-bold text-slate-700 mb-1">القسم</label>
+                    <input id="input-student-class" type="text" required placeholder="مثال: السنة الأولى ابتدائي أ"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-base font-bold bg-sky-50/40 focus:bg-white">
+                </div>
+                <p id="student-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border-2 border-red-200 rounded-2xl px-3 py-2">
+                    يرجى كتابة الاسم واللقب والقسم للمتابعة يا بطل!
+                </p>
+
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button type="button" id="btn-switch-student"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                        تغيير التلميذ
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-3 rounded-2xl text-sm sm:text-base font-display font-black text-white bg-emerald-500 hover:bg-emerald-600 shadow-md transition active:scale-95">
+                        هيا نبدأ! 🚀
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: About Project -->
+    <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border-4 border-amber-300 space-y-5">
+            <div class="flex items-start justify-between border-b-2 border-slate-100 pb-3">
+                <div>
+                    <h2 class="font-display font-black text-lg sm:text-xl text-sky-900">عن مشروع «اسـمـيـة للصغار» (ISMIA Junior)</h2>
+                    <p class="text-xs text-slate-500">كيف يتعلّم الطفل اللغة والمعرفة بالفطرة؟</p>
+                </div>
+                <button type="button" id="btn-close-about" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-4 text-center space-y-2">
+                <p class="font-quran text-2xl sm:text-3xl text-amber-950 leading-relaxed">
+                    ﴿وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا﴾
+                    <span class="text-sm font-body text-amber-700 mr-1">[البقرة: 31]</span>
+                </p>
+                <p class="text-xs sm:text-sm text-amber-900 leading-relaxed max-w-xl mx-auto">
+                    يتعلّم الطفل الصغير بالفطرة بدءاً من <strong>التسمية والتعرّف</strong> على الأشياء المألوفة في محيطه (الأسماء قبل الأفعال والقواعد)، ثم يتدرّج إلى <strong>المعاني والأصوات</strong> و<strong>العلاقات</strong> و<strong>التطبيق باللعب</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+                    <div class="font-display font-extrabold text-sky-900 mb-1">1. البداية بالاسم المألوف</div>
+                    <p class="text-slate-600 leading-relaxed">تبدأ كل وحدة بعناصر يومية يحبها الطفل (أب، أم، تفاحة، أسد) لبناء الثقة وخفض العبء المعرفي.</p>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+                    <div class="font-display font-extrabold text-emerald-900 mb-1">2. الصوت والصورة معاً</div>
+                    <p class="text-slate-600 leading-relaxed">يجمع التطبيق بين النطق الصوتي العربي والرموز البصرية الواضحة لترسيخ الحروف والكلمات في الذاكرة.</p>
+                </div>
+                <div class="bg-orange-50 rounded-2xl p-4 border-2 border-orange-200">
+                    <div class="font-display font-extrabold text-orange-900 mb-1">3. التعلّم باللعب والتشجيع</div>
+                    <p class="text-slate-600 leading-relaxed">يحصل الطفل على نجوم وتحفيز إيجابي فوري مع تتبّع خفي للأستاذ والباحث دون أي قلق امتحاني.</p>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-display font-bold text-sm text-sky-900">المراحل الأربع للنموذج:</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+                        <div class="font-display font-bold text-sky-900">1. التسمية والتعرّف</div>
+                        <div class="text-slate-600 mt-1">سماع ومشاهدة الكلمات المألوفة.</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <div class="font-display font-bold text-emerald-900">2. المعاني والأصوات</div>
+                        <div class="text-slate-600 mt-1">استكشاف الحركات والأصوات المرتبطة.</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <div class="font-display font-bold text-indigo-900">3. العلاقات</div>
+                        <div class="text-slate-600 mt-1">ربط الكلمة بالصوت أو اللون أو الوظيفة.</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200">
+                        <div class="font-display font-bold text-orange-900">4. التطبيق واللعب</div>
+                        <div class="text-slate-600 mt-1">تحدٍ ممتع لربح النجوم الذهبية.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Teacher / Researcher Analytics -->
+    <div id="researcher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-4 border-indigo-200 space-y-5">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+                <div>
+                    <h2 class="font-display font-black text-lg sm:text-xl text-slate-900 flex items-center gap-2">
+                        <span>📊</span>
+                        <span>وضع المعلم / الباحث (التقييم الخفي)</span>
+                    </h2>
+                    <p class="text-xs text-slate-500">متابعة تقدم التلاميذ عبر المسارات الأربعة والدروس الـ 12</p>
+                </div>
+                <button type="button" id="btn-close-researcher" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                    <div class="text-xs text-emerald-700 font-bold">الدروس المكتملة</div>
+                    <div id="kpi-completed" class="font-display font-black text-2xl text-emerald-900">0</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                    <div class="text-xs text-amber-700 font-bold">مجموع النجوم</div>
+                    <div id="kpi-stars" class="font-display font-black text-2xl text-amber-900">0</div>
+                </div>
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3">
+                    <div class="text-xs text-indigo-700 font-bold">متوسط الدقة</div>
+                    <div id="kpi-accuracy" class="font-display font-black text-2xl text-indigo-900">—</div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+                    <div class="text-xs text-sky-700 font-bold">إجمالي المحاولات</div>
+                    <div id="kpi-attempts" class="font-display font-black text-2xl text-sky-900">0</div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto border-2 border-slate-200 rounded-2xl max-h-72 overflow-y-auto">
+                <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                    <thead class="sticky top-0 bg-slate-50">
+                        <tr class="text-slate-600 border-b-2 border-slate-200">
+                            <th class="p-2.5 font-display font-bold">الاسم واللقب</th>
+                            <th class="p-2.5 font-display font-bold">القسم</th>
+                            <th class="p-2.5 font-display font-bold">المسار</th>
+                            <th class="p-2.5 font-display font-bold">الدرس</th>
+                            <th class="p-2.5 font-display font-bold">الزمن (ث)</th>
+                            <th class="p-2.5 font-display font-bold">المحاولات</th>
+                            <th class="p-2.5 font-display font-bold">الدقة</th>
+                            <th class="p-2.5 font-display font-bold">النجوم</th>
+                            <th class="p-2.5 font-display font-bold">الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analytics-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-slate-100">
+                <button type="button" id="btn-reset-all"
+                    class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-red-600 bg-red-50 hover:bg-red-100 border-2 border-red-200 transition">
+                    مسح السجل
+                </button>
+                <button type="button" id="btn-export-csv"
+                    class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition active:scale-95 flex items-center gap-2">
+                    <span>⬇️</span>
+                    <span>تصدير CSV (UTF-8)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-auto py-3 text-center text-xs font-bold text-sky-700/70 border-t-2 border-sky-100 bg-white/80">
+        منظومة «اسـمـيـة للصغار» (ISMIA Junior) — نتعلّم بالاسم والصوت واللعب
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STAGE_LABELS = ['1. التسمية والتعرّف', '2. المعاني والأصوات', '3. العلاقات', '4. التطبيق واللعب'];
+
+            // ===========================
+            // 4 Primary Tracks × 3 Complete Lessons = 12 Interactive Lessons
+            // ===========================
+            const TRACKS = [
+                {
+                    id: 'letters', name: 'الحروف الهجائية', icon: '🔤',
+                    topics: [
+                        {
+                            id: 'let_alif', title: '1. حرف الألف (أ)',
+                            stage1: [
+                                { id: 'a1', icon: '🦁', label: 'أَسَد', meaning: 'يبدأ بحرف أ' },
+                                { id: 'a2', icon: '🐰', label: 'أَرْنَب', meaning: 'يبدأ بحرف أ' },
+                                { id: 'a3', icon: '🍍', label: 'أَنَانَاس', meaning: 'يبدأ بحرف أ' },
+                                { id: 'a4', icon: '👨‍👩‍👦', label: 'أَبٌ وأُمّ', meaning: 'يبدأ بحرف أ' }
+                            ],
+                            stage2: [
+                                { id: 'a1', icon: '🦁', label: 'أَ — فتحة', speak: 'أَ أَسَد', tags: ['صوت مفتوح: أَ', 'أَسَد'] },
+                                { id: 'a2', icon: '🐰', label: 'أَ — سكون', speak: 'رَأْس', tags: ['أَ داخل الكلمة', 'فَأْر'] },
+                                { id: 'a3', icon: '🍍', label: 'إِ — كسرة', speak: 'إِ إِبْرَة', tags: ['صوت مكسور: إِ', 'إِبْرَة'] },
+                                { id: 'a4', icon: '👨‍👩‍👦', label: 'أُ — ضمة', speak: 'أُ أُمّ', tags: ['صوت مضموم: أُ', 'أُذُن'] }
+                            ],
+                            stage3: {
+                                prompt: 'صِل الصوت بالحرف الصحيح لحرف الألف:',
+                                items: [
+                                    { id: 'p1', q: 'ما أول حرف في كلمة «أَسَد»؟', options: ['أَ (ألف مفتوحة)', 'بَ (باء مفتوحة)'], ans: 'أَ (ألف مفتوحة)', res: 'أَ — أَسَد!' },
+                                    { id: 'p2', q: 'ما أول حرف في كلمة «أُمّ»؟', options: ['أُ (ألف مضمومة)', 'إِ (ألف مكسورة)'], ans: 'أُ (ألف مضمومة)', res: 'أُ — أُمّ!' }
+                                ],
+                                ruleTitle: 'أحسنت يا بطل! تعلّمت حرف الألف:',
+                                ruleBody: 'حرف الألف (أ) يأتي مفتوحاً (أَ)، مضموماً (أُ)، ومكسوراً (إِ) مثل: أَسَد، أُمّ، إِبْرَة.'
+                            },
+                            stage4: {
+                                prompt: 'أي كلمة تبدأ بحرف الألف (أ)؟',
+                                options: ['أَرْنَب 🐰', 'بَطَّة 🦆', 'تُفَّاحَة 🍎'],
+                                ans: 'أَرْنَب 🐰',
+                                speak: 'أَرْنَب',
+                                feedback: 'رائع جداً! أَرْنَب تبدأ بحرف الألف!'
+                            }
+                        },
+                        {
+                            id: 'let_baa', title: '2. حرف الباء (ب)',
+                            stage1: [
+                                { id: 'b1', icon: '🦆', label: 'بَطَّة', meaning: 'تبدأ بحرف ب' },
+                                { id: 'b2', icon: '🏠', label: 'بَيْت', meaning: 'يبدأ بحرف ب' },
+                                { id: 'b3', icon: '🚪', label: 'بَاب', meaning: 'يبدأ بحرف ب' },
+                                { id: 'b4', icon: '🍊', label: 'بُرْتُقَال', meaning: 'يبدأ بحرف ب' }
+                            ],
+                            stage2: [
+                                { id: 'b1', icon: '🦆', label: 'بَ — فتحة', speak: 'بَ بَطَّة', tags: ['نقطة واحدة أسفل', 'بَطَّة'] },
+                                { id: 'b2', icon: '🍊', label: 'بُ — ضمة', speak: 'بُ بُرْتُقَال', tags: ['صوت مضموم: بُ', 'بُرْج'] },
+                                { id: 'b3', icon: '🍉', label: 'بِ — كسرة', speak: 'بِ بِطِّيخ', tags: ['صوت مكسور: بِ', 'بِنْت'] },
+                                { id: 'b4', icon: '🏠', label: 'شكل الحرف: بـ', speak: 'بَيْت', tags: ['في أول الكلمة', 'يتصل بما بعده'] }
+                            ],
+                            stage3: {
+                                prompt: 'اختر الإجابة الصحيحة عن حرف الباء:',
+                                items: [
+                                    { id: 'p1', q: 'أين توجد نقطة حرف الباء (ب)؟', options: ['تحت الحرف', 'فوق الحرف'], ans: 'تحت الحرف', res: 'الباء لها نقطة واحدة تحتها!' },
+                                    { id: 'p2', q: 'ما أول حرف في كلمة «بَطَّة»؟', options: ['بَ', 'تَ'], ans: 'بَ', res: 'بَ — بَطَّة!' }
+                                ],
+                                ruleTitle: 'رائع! تعلّمت حرف الباء:',
+                                ruleBody: 'حرف الباء (ب) يشبه الطبق وتحته نقطة واحدة، وأصواته: بَ، بُ، بِ.'
+                            },
+                            stage4: {
+                                prompt: 'أي صورة اسمها يبدأ بحرف الباء (ب)؟',
+                                options: ['بَيْت 🏠', 'تَاج 👑', 'أَسَد 🦁'],
+                                ans: 'بَيْت 🏠',
+                                speak: 'بَيْت',
+                                feedback: 'ممتاز يا نجم! بَيْت يبدأ بحرف الباء.'
+                            }
+                        },
+                        {
+                            id: 'let_taa', title: '3. حرف التاء (ت)',
+                            stage1: [
+                                { id: 't1', icon: '🍎', label: 'تُفَّاحَة', meaning: 'تبدأ بحرف ت' },
+                                { id: 't2', icon: '🐊', label: 'تِمْسَاح', meaning: 'يبدأ بحرف ت' },
+                                { id: 't3', icon: '👑', label: 'تَاج', meaning: 'يبدأ بحرف ت' },
+                                { id: 't4', icon: '🌴', label: 'تَمْر', meaning: 'يبدأ بحرف ت' }
+                            ],
+                            stage2: [
+                                { id: 't1', icon: '👑', label: 'تَ — فتحة', speak: 'تَ تَاج', tags: ['نقطتان فوق', 'تَاج'] },
+                                { id: 't2', icon: '🍎', label: 'تُ — ضمة', speak: 'تُ تُفَّاحَة', tags: ['صوت مضموم: تُ', 'تُوت'] },
+                                { id: 't3', icon: '🐊', label: 'تِ — كسرة', speak: 'تِ تِمْسَاح', tags: ['صوت مكسور: تِ', 'تِين'] },
+                                { id: 't4', icon: '🌴', label: 'تَمْر', speak: 'تَمْر', tags: ['في أول الكلمة', 'لذيذ ومفيد'] }
+                            ],
+                            stage3: {
+                                prompt: 'اكتشف سر حرف التاء (ت):',
+                                items: [
+                                    { id: 'p1', q: 'كم نقطة فوق حرف التاء (ت)؟', options: ['نقطتان (..)', 'نقطة واحدة (.)'], ans: 'نقطتان (..)', res: 'ت — نقطتان فوق الحرف!' },
+                                    { id: 'p2', q: 'ما أول حرف في كلمة «تُفَّاحَة»؟', options: ['تُ', 'بُ'], ans: 'تُ', res: 'تُ — تُفَّاحَة!' }
+                                ],
+                                ruleTitle: 'أحسنت! تعلّمت حرف التاء:',
+                                ruleBody: 'حرف التاء (ت) فوقه نقطتان، وأصواته القصيرة: تَ (تَاج)، تُ (تُفَّاحَة)، تِ (تِمْسَاح).'
+                            },
+                            stage4: {
+                                prompt: 'اختر الكلمة التي تبدأ بحرف التاء (ت):',
+                                options: ['تَاج 👑', 'بَاب 🚪', 'أَرْنَب 🐰'],
+                                ans: 'تَاج 👑',
+                                speak: 'تَاج',
+                                feedback: 'بطل! تَاج تبدأ بحرف التاء.'
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'words', name: 'كلماتي الأولى', icon: '💬',
+                    topics: [
+                        {
+                            id: 'w_family', title: '1. أسرتي',
+                            stage1: [
+                                { id: 'f1', icon: '👨', label: 'أَبِي', meaning: 'أحب أبي' },
+                                { id: 'f2', icon: '👩', label: 'أُمِّي', meaning: 'أحب أمي' },
+                                { id: 'f3', icon: '👦', label: 'أَخِي', meaning: 'ألعب مع أخي' },
+                                { id: 'f4', icon: '👧', label: 'أُخْتِي', meaning: 'أساعد أختي' }
+                            ],
+                            stage2: [
+                                { id: 'f1', icon: '👨', label: 'أَبِي', speak: 'أَبِي الحَنُون', tags: ['يعتني بنا', 'أحب أبي'] },
+                                { id: 'f2', icon: '👩', label: 'أُمِّي', speak: 'أُمِّي الغَالِيَة', tags: ['تحضننا بحب', 'تعلّمنا'] },
+                                { id: 'f3', icon: '👦', label: 'أَخِي', speak: 'أَخِي الصَّغِير', tags: ['نلعب معاً', 'صديقي'] },
+                                { id: 'f4', icon: '👧', label: 'أُخْتِي', speak: 'أُخْتِي اللَّطِيفَة', tags: ['نرسم معاً', 'نضحك'] }
+                            ],
+                            stage3: {
+                                prompt: 'اربط كل كلمة بمعناها الجميل:',
+                                items: [
+                                    { id: 'p1', q: 'من يربينا ويعتني بنا في البيت؟', options: ['أَبِي وَأُمِّي', 'الأَلْعَاب'], ans: 'أَبِي وَأُمِّي', res: 'أَبِي وَأُمِّي هما نعمة كبيرة!' },
+                                    { id: 'p2', q: 'أقول لعائلتي كل صباح:', options: ['صَبَاحُ الخَيْر', 'تُصْبِحُونَ عَلَى خَيْر'], ans: 'صَبَاحُ الخَيْر', res: 'صَبَاحُ الخَيْر يا أسرتي!' }
+                                ],
+                                ruleTitle: 'جميل جداً! تعلّمت كلمات أسرتي:',
+                                ruleBody: 'أسرتي تتكون من أبي وأمي وأخي وأختي، ونعيش معاً بالحب والاحترام.'
+                            },
+                            stage4: {
+                                prompt: 'ماذا أقول عندما أستيقظ صباحاً؟',
+                                options: ['صَبَاحُ الخَيْر ☀️', 'مع السلامة 👋', 'إلى اللقاء'],
+                                ans: 'صَبَاحُ الخَيْر ☀️',
+                                speak: 'صَبَاحُ الخَيْر',
+                                feedback: 'يا لك من طفل مؤدب! صباح الخير!'
+                            }
+                        },
+                        {
+                            id: 'w_school', title: '2. مدرستي',
+                            stage1: [
+                                { id: 's1', icon: '🎒', label: 'حَقِيبَة', meaning: 'فيها كتبي' },
+                                { id: 's2', icon: '📘', label: 'كِتَاب', meaning: 'أقرأ منه' },
+                                { id: 's3', icon: '✏️', label: 'قَلَم', meaning: 'أكتب به' },
+                                { id: 's4', icon: '🏫', label: 'مَدْرَسَة', meaning: 'أتعلم فيها' }
+                            ],
+                            stage2: [
+                                { id: 's1', icon: '🎒', label: 'حَقِيبَة', speak: 'حَقِيبَتِي الجَمِيلَة', tags: ['أحملها للمدرسة', 'منظمة'] },
+                                { id: 's2', icon: '📘', label: 'كِتَاب', speak: 'كِتَابُ القِرَاءَة', tags: ['قصص وحروف', 'مفيد'] },
+                                { id: 's3', icon: '✏️', label: 'قَلَم', speak: 'قَلَمُ الرَّصَاص', tags: ['أكتب وأرسم', 'في المقلمة'] },
+                                { id: 's4', icon: '🏫', label: 'مَدْرَسَة', speak: 'مَدْرَسَتِي نَظِيفَة', tags: ['معلمتي', 'أصدقائي'] }
+                            ],
+                            stage3: {
+                                prompt: 'اختر الأداة المناسبة للمدرسة:',
+                                items: [
+                                    { id: 'p1', q: 'بماذا أكتبُ على الكرّاس؟', options: ['القَلَم ✏️', 'المِسْبَح'], ans: 'القَلَم ✏️', res: 'أكتب بالقلم!' },
+                                    { id: 'p2', q: 'أين أضعُ كتبي وأقلامي؟', options: ['الحَقِيبَة 🎒', 'المَطْبَخ'], ans: 'الحَقِيبَة 🎒', res: 'أضعها في الحقيبة!' }
+                                ],
+                                ruleTitle: 'ممتاز! تعلّمت كلمات مدرستي:',
+                                ruleBody: 'في مدرستي أحضر حقيبتي وكتابي وقلمي لأتعلّم الحروف والكلمات الجديدة.'
+                            },
+                            stage4: {
+                                prompt: 'ما الشيء الذي أقرأ فيه الحروف والقصص؟',
+                                options: ['الكِتَاب 📘', 'الكُرَة ⚽', 'المِلْعَقَة 🥄'],
+                                ans: 'الكِتَاب 📘',
+                                speak: 'كِتَاب',
+                                feedback: 'رائع! القراءة في الكتاب ممتعة!'
+                            }
+                        },
+                        {
+                            id: 'w_home', title: '3. بيتي',
+                            stage1: [
+                                { id: 'h1', icon: '🛏️', label: 'سَرِير', meaning: 'أنام عليه' },
+                                { id: 'h2', icon: '🪑', label: 'كُرْسِيّ', meaning: 'أجلس عليه' },
+                                { id: 'h3', icon: '🚪', label: 'بَاب', meaning: 'أدخل منه' },
+                                { id: 'h4', icon: '🪟', label: 'نَافِذَة', meaning: 'يدخل منها النور' }
+                            ],
+                            stage2: [
+                                { id: 'h1', icon: '🛏️', label: 'سَرِير', speak: 'سَرِيرِي مُرَتَّب', tags: ['غرفة النوم', 'راحة'] },
+                                { id: 'h2', icon: '🪑', label: 'كُرْسِيّ', speak: 'كُرْسِيّ خَشَبِيّ', tags: ['للجلوس', 'بجانب الطاولة'] },
+                                { id: 'h3', icon: '🚪', label: 'بَاب', speak: 'بَابُ البَيْت', tags: ['أطرق الباب بأدب', 'أغلقه بهدوء'] },
+                                { id: 'h4', icon: '🪟', label: 'نَافِذَة', speak: 'نَافِذَة الغُرْفَة', tags: ['هواء نقي', 'ضوء الشمس'] }
+                            ],
+                            stage3: {
+                                prompt: 'اختر الإجابة الصحيحة عن بيتي:',
+                                items: [
+                                    { id: 'p1', q: 'من أين يدخل ضوء الشمس إلى الغرفة؟', options: ['النَّافِذَة 🪟', 'السَّرِير 🛏️'], ans: 'النَّافِذَة 🪟', res: 'من النافذة!' },
+                                    { id: 'p2', q: 'أين أرتاح وأنام ليلاً؟', options: ['السَّرِير 🛏️', 'البَاب 🚪'], ans: 'السَّرِير 🛏️', res: 'أنام على السرير!' }
+                                ],
+                                ruleTitle: 'أحسنت! تعلّمت كلمات بيتي:',
+                                ruleBody: 'أحافظ على نظافة بيتي وترتيب سريري ومقعدي دائماً.'
+                            },
+                            stage4: {
+                                prompt: 'قبل أن أدخل غرفةً بابها مغلق، ماذا أفعل؟',
+                                options: ['أَطْرُقُ البَابَ بِأَدَب 🚪', 'أَصْرُخُ عالياً', 'أَكْسِرُ الباب'],
+                                ans: 'أَطْرُقُ البَابَ بِأَدَب 🚪',
+                                speak: 'أَطْرُقُ البَابَ بِأَدَب',
+                                feedback: 'أنت بطل مهذّب! بارك الله فيك.'
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'colors_nums', name: 'الألوان والأرقام', icon: '🎨',
+                    topics: [
+                        {
+                            id: 'cn_colors', title: '1. الألوان الأساسية',
+                            stage1: [
+                                { id: 'c1', icon: '🔴', label: 'أَحْمَر', meaning: 'لون التفاح' },
+                                { id: 'c2', icon: '🔵', label: 'أَزْرَق', meaning: 'لون السماء' },
+                                { id: 'c3', icon: '🟡', label: 'أَصْفَر', meaning: 'لون الشمس' },
+                                { id: 'c4', icon: '🟢', label: 'أَخْضَر', meaning: 'لون العشب' }
+                            ],
+                            stage2: [
+                                { id: 'c1', icon: '🔴', label: 'أَحْمَر', speak: 'أَحْمَر', tags: ['تُفَّاحَة', 'فَرَاوْلَة'] },
+                                { id: 'c2', icon: '🔵', label: 'أَزْرَق', speak: 'أَزْرَق', tags: ['سَمَاء', 'بَحْر'] },
+                                { id: 'c3', icon: '🟡', label: 'أَصْفَر', speak: 'أَصْفَر', tags: ['شَمْس', 'مَوْز'] },
+                                { id: 'c4', icon: '🟢', label: 'أَخْضَر', speak: 'أَخْضَر', tags: ['شَجَرَة', 'عُشْب'] }
+                            ],
+                            stage3: {
+                                prompt: 'اربط الشيء بلونه الصحيح:',
+                                items: [
+                                    { id: 'p1', q: 'ما لون السماء الصافية؟', options: ['أَزْرَق 🔵', 'أَحْمَر 🔴'], ans: 'أَزْرَق 🔵', res: 'السماء زرقاء!' },
+                                    { id: 'p2', q: 'ما لون ورق الشجر والعشب؟', options: ['أَخْضَر 🟢', 'أَصْفَر 🟡'], ans: 'أَخْضَر 🟢', res: 'العشب أخضر!' }
+                                ],
+                                ruleTitle: 'رائع! تعلّمت الألوان الأساسية:',
+                                ruleBody: 'الألوان تزيّن عالمنا: أحمر كالتفاح، أزرق كالسماء، أصفر كالشمس، وأخضر كالشجر.'
+                            },
+                            stage4: {
+                                prompt: 'ما لون الموزة الناضجة والشمس الساطعة؟',
+                                options: ['أَصْفَر 🟡', 'أَزْرَق 🔵', 'أَحْمَر 🔴'],
+                                ans: 'أَصْفَر 🟡',
+                                speak: 'أَصْفَر',
+                                feedback: 'ممتاز يا فنان! أصفر مثل الشمس.'
+                            }
+                        },
+                        {
+                            id: 'cn_nums', title: '2. الأرقام 1 إلى 5',
+                            stage1: [
+                                { id: 'n1', icon: '1️⃣', label: 'وَاحِد (1)', meaning: 'نجمة واحدة ⭐' },
+                                { id: 'n2', icon: '2️⃣', label: 'اِثْنَان (2)', meaning: 'تفاحتان 🍎🍎' },
+                                { id: 'n3', icon: '3️⃣', label: 'ثَلَاثَة (3)', meaning: 'كرات ⚽⚽⚽' },
+                                { id: 'n4', icon: '4️⃣', label: 'أَرْبَعَة وخَمْسَة (4-5)', meaning: 'أصابع اليد 🖐️' }
+                            ],
+                            stage2: [
+                                { id: 'n1', icon: '1️⃣', label: '1 — وَاحِد', speak: 'وَاحِد', tags: ['شمس واحدة', 'قمر واحد'] },
+                                { id: 'n2', icon: '2️⃣', label: '2 — اِثْنَان', speak: 'اِثْنَان', tags: ['عينان', 'يدان'] },
+                                { id: 'n3', icon: '3️⃣', label: '3 — ثَلَاثَة', speak: 'ثَلَاثَة', tags: ['أضلاع المثلث', '⭐⭐⭐'] },
+                                { id: 'n4', icon: '🖐️', label: '5 — خَمْسَة', speak: 'أَرْبَعَة خَمْسَة', tags: ['5 أصابع', 'في يد واحدة'] }
+                            ],
+                            stage3: {
+                                prompt: 'عدّ العناصر واختر الرقم الصحيح:',
+                                items: [
+                                    { id: 'p1', q: 'كم تفاحة هنا: 🍎 🍎 🍎 ؟', options: ['ثَلَاثَة (3)', 'اِثْنَان (2)'], ans: 'ثَلَاثَة (3)', res: '1، 2، 3 — ثلاث تفاحات!' },
+                                    { id: 'p2', q: 'كم إصبعاً في يد واحدة 🖐️ ؟', options: ['خَمْسَة (5)', 'أَرْبَعَة (4)'], ans: 'خَمْسَة (5)', res: 'خمسة أصابع!' }
+                                ],
+                                ruleTitle: 'أحسنت يا عبقري! تعلّمت العدّ:',
+                                ruleBody: 'العدّ بالترتيب: وَاحِد (1)، اِثْنَان (2)، ثَلَاثَة (3)، أَرْبَعَة (4)، خَمْسَة (5).'
+                            },
+                            stage4: {
+                                prompt: 'كم نجمة هنا: ⭐ ⭐ ⭐ ⭐ ؟',
+                                options: ['أَرْبَعَة (4)', 'ثَلَاثَة (3)', 'وَاحِد (1)'],
+                                ans: 'أَرْبَعَة (4)',
+                                speak: 'أَرْبَعَة',
+                                feedback: 'يا سلام! أربع نجوم جميلة.'
+                            }
+                        },
+                        {
+                            id: 'cn_shapes', title: '3. الأشكال الهندسية',
+                            stage1: [
+                                { id: 'sh1', icon: '⚪', label: 'دَائِرَة', meaning: 'مستديرة مثل الكرة' },
+                                { id: 'sh2', icon: '🟦', label: 'مُرَبَّع', meaning: '4 أضلاع متساوية' },
+                                { id: 'sh3', icon: '🔺', label: 'مُثَلَّث', meaning: '3 أضلاع' },
+                                { id: 'sh4', icon: '🟩', label: 'مُسْتَطِيل', meaning: 'مثل الباب والكتاب' }
+                            ],
+                            stage2: [
+                                { id: 'sh1', icon: '⚪', label: 'دَائِرَة', speak: 'دَائِرَة', tags: ['بلا زوايا', 'الشمس/الساعة'] },
+                                { id: 'sh2', icon: '🟦', label: 'مُرَبَّع', speak: 'مُرَبَّع', tags: ['4 زوايا', 'النافذة'] },
+                                { id: 'sh3', icon: '🔺', label: 'مُثَلَّث', speak: 'مُثَلَّث', tags: ['3 زوايا', 'الهرم'] },
+                                { id: 'sh4', icon: '🟩', label: 'مُسْتَطِيل', speak: 'مُسْتَطِيل', tags: ['ضلعان طويلان', 'الكتاب'] }
+                            ],
+                            stage3: {
+                                prompt: 'اكتشف الشكل الهندسي:',
+                                items: [
+                                    { id: 'p1', q: 'ما الشكل الذي ليس له أي زوايا؟', options: ['الدَّائِرَة ⚪', 'المُثَلَّث 🔺'], ans: 'الدَّائِرَة ⚪', res: 'الدائرة مستديرة!' },
+                                    { id: 'p2', q: 'ما الشكل الذي له 3 أضلاع فقط؟', options: ['المُثَلَّث 🔺', 'المُرَبَّع 🟦'], ans: 'المُثَلَّث 🔺', res: 'المثلث له 3 أضلاع!' }
+                                ],
+                                ruleTitle: 'ممتاز! تعلّمت الأشكال الهندسية:',
+                                ruleBody: 'كل شيء حولنا يشبه شكلاً هندسياً: الساعة دائرة، الكتاب مستطيل، والهرم مثلث.'
+                            },
+                            stage4: {
+                                prompt: 'الكتاب والباب يشبهان أي شكل؟',
+                                options: ['مُسْتَطِيل 🟩', 'دَائِرَة ⚪', 'مُثَلَّث 🔺'],
+                                ans: 'مُسْتَطِيل 🟩',
+                                speak: 'مُسْتَطِيل',
+                                feedback: 'إجابة صحيحة! أحسنت يا ذكي.'
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'nature', name: 'الحيوانات والفواكه', icon: '🦁',
+                    topics: [
+                        {
+                            id: 'nat_farm', title: '1. حيوانات المزرعة',
+                            stage1: [
+                                { id: 'fm1', icon: '🐄', label: 'بَقَرَة', meaning: 'تعطينا الحليب' },
+                                { id: 'fm2', icon: '🐔', label: 'دَجَاجَة', meaning: 'تعطينا البيض' },
+                                { id: 'fm3', icon: '🐑', label: 'خَرُوف', meaning: 'يعطينا الصوف' },
+                                { id: 'fm4', icon: '🐴', label: 'حِصَان', meaning: 'سريع وقوي' }
+                            ],
+                            stage2: [
+                                { id: 'fm1', icon: '🐄', label: 'بَقَرَة', speak: 'بَقَرَة', tags: ['تأكل العشب', 'حليب مفيد'] },
+                                { id: 'fm2', icon: '🐔', label: 'دَجَاجَة', speak: 'دَجَاجَة', tags: ['صوتها: قوقو', 'بيض'] },
+                                { id: 'fm3', icon: '🐑', label: 'خَرُوف', speak: 'خَرُوف', tags: ['صوف دافئ', 'وديع'] },
+                                { id: 'fm4', icon: '🐴', label: 'حِصَان', speak: 'حِصَان', tags: ['يجري بسرعة', 'وفيّ'] }
+                            ],
+                            stage3: {
+                                prompt: 'ماذا يعطينا كل حيوان في المزرعة؟',
+                                items: [
+                                    { id: 'p1', q: 'من يعطينا الحليب الطازج؟', options: ['البَقَرَة 🐄', 'الدَّجَاجَة 🐔'], ans: 'البَقَرَة 🐄', res: 'البقرة تعطينا الحليب!' },
+                                    { id: 'p2', q: 'من يعطينا الصوف الدافئ؟', options: ['الخَرُوف 🐑', 'الحِصَان 🐴'], ans: 'الخَرُوف 🐑', res: 'الخروف يعطينا الصوف!' }
+                                ],
+                                ruleTitle: 'رائع! تعلّمت حيوانات المزرعة:',
+                                ruleBody: 'حيوانات المزرعة أليفة ومفيدة، تعطينا الحليب والبيض والصوف.'
+                            },
+                            stage4: {
+                                prompt: 'أي حيوان يعطينا البيض؟',
+                                options: ['الدَّجَاجَة 🐔', 'البَقَرَة 🐄', 'الخَرُوف 🐑'],
+                                ans: 'الدَّجَاجَة 🐔',
+                                speak: 'دَجَاجَة',
+                                feedback: 'أحسنت! الدجاجة تعطينا البيض.'
+                            }
+                        },
+                        {
+                            id: 'nat_fruits', title: '2. فواكه لذيذة',
+                            stage1: [
+                                { id: 'fr1', icon: '🍎', label: 'تُفَّاح', meaning: 'أحمر ومقرمش' },
+                                { id: 'fr2', icon: '🍌', label: 'مَوْز', meaning: 'أصفر ولذيذ' },
+                                { id: 'fr3', icon: '🍊', label: 'بُرْتُقَال', meaning: 'غني بالفيتامين' },
+                                { id: 'fr4', icon: '🍇', label: 'عِنَب', meaning: 'في عناقيد' }
+                            ],
+                            stage2: [
+                                { id: 'fr1', icon: '🍎', label: 'تُفَّاح', speak: 'تُفَّاح', tags: ['لونه أحمر', 'مفيد للصحة'] },
+                                { id: 'fr2', icon: '🍌', label: 'مَوْز', speak: 'مَوْز', tags: ['يُقشَّر', 'يعطينا طاقة'] },
+                                { id: 'fr3', icon: '🍊', label: 'بُرْتُقَال', speak: 'بُرْتُقَال', tags: ['عصير منعش', 'في الشتاء'] },
+                                { id: 'fr4', icon: '🍇', label: 'عِنَب', speak: 'عِنَب', tags: ['حبات صغيرة', 'حلو الطعم'] }
+                            ],
+                            stage3: {
+                                prompt: 'اختر الإجابة الصحية واللذيذة:',
+                                items: [
+                                    { id: 'p1', q: 'ما الفاكهة الصفراء التي نقشرها قبل الأكل؟', options: ['المَوْز 🍌', 'التُّفَّاح 🍎'], ans: 'المَوْز 🍌', res: 'الموز الأصفر!' },
+                                    { id: 'p2', q: 'أكل الفواكه يجعل جسمي:', options: ['قَوِيّاً وَسَلِيماً', 'مُتْعَباً'], ans: 'قَوِيّاً وَسَلِيماً', res: 'صحة ونشاط!' }
+                                ],
+                                ruleTitle: 'ممتاز! تعلّمت أسماء الفواكه:',
+                                ruleBody: 'الفواكه الطازجة مثل التفاح والموز والبرتقال والعنب تعطينا الفيتامينات والنشاط.'
+                            },
+                            stage4: {
+                                prompt: 'أي فاكهة تنمو في عناقيد صغيرة وحلوة؟',
+                                options: ['العِنَب 🍇', 'المَوْز 🍌', 'البُرْتُقَال 🍊'],
+                                ans: 'العِنَب 🍇',
+                                speak: 'عِنَب',
+                                feedback: 'يا بطل! العنب اللذيذ في عناقيد.'
+                            }
+                        },
+                        {
+                            id: 'nat_weather', title: '3. الطبيعة والطقس',
+                            stage1: [
+                                { id: 'wt1', icon: '☀️', label: 'شَمْس', meaning: 'تعطينا الدفء والنور' },
+                                { id: 'wt2', icon: '🌙', label: 'قَمَر', meaning: 'يضيء في الليل' },
+                                { id: 'wt3', icon: '🌧️', label: 'مَطَر', meaning: 'يسقي الأشجار' },
+                                { id: 'wt4', icon: '🌈', label: 'قَوْسُ قُزَح', meaning: 'ألوان بعد المطر' }
+                            ],
+                            stage2: [
+                                { id: 'wt1', icon: '☀️', label: 'شَمْس', speak: 'شَمْس', tags: ['في النهار', 'ضوء ودفء'] },
+                                { id: 'wt2', icon: '🌙', label: 'قَمَر', speak: 'قَمَر', tags: ['في الليل', 'مع النجوم'] },
+                                { id: 'wt3', icon: '🌧️', label: 'مَطَر', speak: 'مَطَر', tags: ['من الغيوم', 'خير وبركة'] },
+                                { id: 'wt4', icon: '🌈', label: 'قَوْسُ قُزَح', speak: 'قَوْسُ قُزَح', tags: ['7 ألوان', 'جميل في السماء'] }
+                            ],
+                            stage3: {
+                                prompt: 'اكتشف أسرار السماء والطقس:',
+                                items: [
+                                    { id: 'p1', q: 'متى تظهر الشمس في السماء؟', options: ['في النَّهَار ☀️', 'في اللَّيْل 🌙'], ans: 'في النَّهَار ☀️', res: 'الشمس في النهار!' },
+                                    { id: 'p2', q: 'ماذا ينزل من الغيوم ليسقي الزرع؟', options: ['المَطَر 🌧️', 'القَمَر 🌙'], ans: 'المَطَر 🌧️', res: 'المطر يسقي الأرض!' }
+                                ],
+                                ruleTitle: 'أحسنت يا مستكشف! تعلّمت الطبيعة والطقس:',
+                                ruleBody: 'الشمس تنير النهار، والقمر ينير الليل، والمطر يسقي النباتات ويظهر بعده قوس قزح.'
+                            },
+                            stage4: {
+                                prompt: 'ماذا يظهر في السماء ليلاً مع النجوم؟',
+                                options: ['القَمَر 🌙', 'الشَّمْس ☀️', 'قَوْسُ قُزَح 🌈'],
+                                ans: 'القَمَر 🌙',
+                                speak: 'قَمَر',
+                                feedback: 'رائع جداً! القمر يضيء السماء ليلاً.'
+                            }
+                        }
+                    ]
+                }
+            ];
+
+            // ===========================
+            // State & Persistence
+            // ===========================
+            const STUDENT_STORAGE_KEY = 'ismia_junior_student_v1';
+            let studentInfo = { fullName: '', studentClass: '' };
+            let activeTrackId = 'letters';
+            let activeTopicId = 'let_alif';
+            let currentStage = 0;
+            let timerInterval = null;
+            const sessionState = {};
+
+            // Arabic Web Speech API helper
+            function speakArabic(text) {
+                try {
+                    if (!('speechSynthesis' in window) || !text) return;
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'ar-SA';
+                    utter.rate = 0.88;
+                    utter.pitch = 1.08;
+                    window.speechSynthesis.speak(utter);
+                } catch (err) {
+                    // fail silently if TTS is unavailable
+                }
+            }
+
+            function loadStudentInfo() {
+                try {
+                    const raw = localStorage.getItem(STUDENT_STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            studentInfo = {
+                                fullName: (parsed.fullName || '').trim(),
+                                studentClass: (parsed.studentClass || '').trim()
+                            };
+                        }
+                    }
+                } catch (err) {
+                    // ignore storage errors
+                }
+                updateHeaderStudentLabel();
+            }
+
+            function saveStudentInfo(fullName, studentClass) {
+                studentInfo = { fullName: fullName.trim(), studentClass: studentClass.trim() };
+                try {
+                    localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(studentInfo));
+                } catch (err) {
+                    // ignore storage errors
+                }
+                Object.keys(sessionState).forEach(k => {
+                    if (sessionState[k]) {
+                        sessionState[k].studentName = studentInfo.fullName;
+                        sessionState[k].studentClass = studentInfo.studentClass;
+                    }
+                });
+                updateHeaderStudentLabel();
+            }
+
+            function updateHeaderStudentLabel() {
+                const el = document.getElementById('header-student-label');
+                if (!el) return;
+                if (studentInfo.fullName) {
+                    el.textContent = studentInfo.studentClass
+                        ? `${studentInfo.fullName} (${studentInfo.studentClass})`
+                        : studentInfo.fullName;
+                } else {
+                    el.textContent = 'تسجيل التلميذ';
+                }
+            }
+
+            function createTopicState(trackName, topicTitle) {
+                return {
+                    studentName: studentInfo.fullName,
+                    studentClass: studentInfo.studentClass,
+                    trackName,
+                    topicTitle,
+                    s1Done: new Set(),
+                    s2Done: new Set(),
+                    s3Solved: {},
+                    s4Done: false,
+                    s4FirstAttemptRight: null,
+                    attempts: 0,
+                    errors: 0,
+                    stars: 0,
+                    timeMs: 0,
+                    lastTick: null,
+                    completed: false
+                };
+            }
+
+            function initSessionState() {
+                TRACKS.forEach(tr => {
+                    tr.topics.forEach(tp => {
+                        if (!sessionState[tp.id]) {
+                            sessionState[tp.id] = createTopicState(tr.name, tp.title);
+                        }
+                    });
+                });
+            }
+
+            function getActiveTrack() { return TRACKS.find(t => t.id === activeTrackId) || TRACKS[0]; }
+            function getActiveTopic() {
+                const tr = getActiveTrack();
+                return tr.topics.find(tp => tp.id === activeTopicId) || tr.topics[0];
+            }
+            function getTopicState(id) { return sessionState[id]; }
+
+            function getTotalStars() {
+                let total = 0;
+                Object.keys(sessionState).forEach(k => { total += sessionState[k].stars || 0; });
+                return total;
+            }
+            function updateHeaderStars() {
+                const el = document.getElementById('header-stars');
+                if (el) el.textContent = String(getTotalStars());
+            }
+
+            // Timer
+            function startTimerLoop() {
+                if (timerInterval) clearInterval(timerInterval);
+                const cur = getTopicState(activeTopicId);
+                if (cur && !cur.completed) cur.lastTick = Date.now();
+                timerInterval = setInterval(() => {
+                    const st = getTopicState(activeTopicId);
+                    if (st && !st.completed && st.lastTick) {
+                        const now = Date.now();
+                        st.timeMs += now - st.lastTick;
+                        st.lastTick = now;
+                    }
+                    const el = document.getElementById('live-timer');
+                    if (el && st) el.textContent = formatTime(st.timeMs);
+                }, 500);
+            }
+            function pauseCurrentTimer() {
+                const st = getTopicState(activeTopicId);
+                if (st && st.lastTick) {
+                    if (!st.completed) st.timeMs += Date.now() - st.lastTick;
+                    st.lastTick = null;
+                }
+            }
+            function formatTime(ms) {
+                const sec = Math.max(0, Math.floor(ms / 1000));
+                return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+            }
+
+            // Feedback
+            function showFeedback(msg, type) {
+                const el = document.getElementById('feedback-banner');
+                el.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-emerald-300', 'bg-amber-100', 'text-amber-900', 'border-amber-300');
+                if (type === 'success') {
+                    el.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-300');
+                } else {
+                    el.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-300');
+                }
+                el.textContent = msg;
+            }
+            function hideFeedback() {
+                document.getElementById('feedback-banner').classList.add('hidden');
+            }
+
+            // Renderers
+            function renderTrackTabs() {
+                document.getElementById('track-tabs').innerHTML = TRACKS.map(tr => {
+                    const active = tr.id === activeTrackId;
+                    return `
+                        <button type="button" data-action="select-track" data-track-id="${tr.id}"
+                            class="card-3d p-3 rounded-3xl border-2 text-center flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2
+                            ${active ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-sky-900 border-sky-200 hover:border-sky-400'}">
+                            <span class="text-2xl">${tr.icon}</span>
+                            <span class="font-display font-extrabold text-xs sm:text-sm">${tr.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function renderTopicPills() {
+                const tr = getActiveTrack();
+                document.getElementById('active-track-label').textContent = `دروس ${tr.name}:`;
+                document.getElementById('topic-pills').innerHTML = tr.topics.map(tp => {
+                    const active = tp.id === activeTopicId;
+                    const st = getTopicState(tp.id);
+                    return `
+                        <button type="button" data-action="select-topic" data-topic-id="${tp.id}"
+                            class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-display font-bold border-2 transition active:scale-95 flex items-center gap-1.5
+                            ${active ? 'bg-orange-100 text-orange-900 border-orange-400' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'}">
+                            ${st && st.completed ? '<span>⭐</span>' : ''}
+                            <span>${tp.title}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function renderStepper() {
+                const tr = getActiveTrack();
+                const tp = getActiveTopic();
+                const st = getTopicState(tp.id);
+                document.getElementById('active-lesson-title').textContent = `${tr.name} — ${tp.title}`;
+
+                const pct = currentStage === 4 ? 100 : ((currentStage + 1) / 4) * 100;
+                document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+                const unlocked = [
+                    true,
+                    st.s1Done.size === tp.stage1.length,
+                    st.s2Done.size === tp.stage2.length,
+                    Object.keys(st.s3Solved).length === tp.stage3.items.length
+                ];
+
+                document.getElementById('stage-stepper').innerHTML = STAGE_LABELS.map((label, idx) => {
+                    const isActive = currentStage === idx;
+                    const isDone = (idx === 0 && unlocked[1]) || (idx === 1 && unlocked[2]) || (idx === 2 && unlocked[3]) || (idx === 3 && st.s4Done);
+                    const canClick = unlocked[idx];
+                    return `
+                        <button type="button" data-action="go-stage" data-stage="${idx}" ${!canClick ? 'disabled' : ''}
+                            class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-display font-bold border-2 transition
+                            ${isActive ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm'
+                                : isDone ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                                : canClick ? 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                                : 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed'}">
+                            ${isDone && !isActive ? '✓ ' : ''}${label}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function renderStage() {
+                const container = document.getElementById('stage-container');
+                container.classList.remove('stage-enter');
+                void container.offsetWidth;
+                container.classList.add('stage-enter');
+
+                const tr = getActiveTrack();
+                const tp = getActiveTopic();
+                const st = getTopicState(tp.id);
+
+                if (currentStage === 0) {
+                    const allDone = st.s1Done.size === tp.stage1.length;
+                    container.innerHTML = `
+                        <div class="bg-white/95 rounded-3xl border-2 border-sky-200 p-5 sm:p-6 shadow-sm space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-display font-black text-lg sm:text-xl text-sky-900">1. التسمية والتعرّف</h3>
+                                    <p class="text-sm text-slate-600 font-bold">اضغط على كل بطاقة لتسمع الكلمة وتكتشفها!</p>
+                                </div>
+                                <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">${st.s1Done.size} / ${tp.stage1.length}</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                                ${tp.stage1.map(item => {
+                                    const done = st.s1Done.has(item.id);
+                                    return `
+                                        <div class="p-4 rounded-3xl border-2 text-center transition card-3d flex flex-col items-center gap-2
+                                            ${done ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-sky-200 bg-sky-50/40 hover:border-orange-300'}">
+                                            <button type="button" data-action="s1-click" data-id="${item.id}" class="w-full flex flex-col items-center gap-1.5">
+                                                <div class="text-5xl ${done ? '' : 'bounce-soft'}">${item.icon}</div>
+                                                <div class="font-display font-black text-lg text-sky-950">${item.label}</div>
+                                                <div class="text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-500'}">${done ? '✓ ' + item.meaning : 'اضغط للتسمية'}</div>
+                                            </button>
+                                            <button type="button" data-action="speak" data-text="${item.label}"
+                                                class="mt-1 px-3 py-1 rounded-full text-xs font-bold bg-white border border-sky-200 hover:bg-sky-100 text-sky-800 flex items-center gap-1">
+                                                <span>🔊</span><span>اسمع</span>
+                                            </button>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="flex justify-end pt-3 border-t-2 border-slate-100">
+                                <button type="button" data-action="go-stage" data-stage="1" ${!allDone ? 'disabled' : ''}
+                                    class="px-6 py-3 rounded-2xl font-display font-black text-sm sm:text-base transition ${allDone ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                                    التالي: المعاني والأصوات ←
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (currentStage === 1) {
+                    const allDone = st.s2Done.size === tp.stage2.length;
+                    container.innerHTML = `
+                        <div class="bg-white/95 rounded-3xl border-2 border-emerald-200 p-5 sm:p-6 shadow-sm space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-display font-black text-lg sm:text-xl text-emerald-900">2. المعاني والأصوات</h3>
+                                    <p class="text-sm text-slate-600 font-bold">اضغط على البطاقة لتسمع الصوت وتفتح الكلمات المرتبطة!</p>
+                                </div>
+                                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">${st.s2Done.size} / ${tp.stage2.length}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                ${tp.stage2.map(item => {
+                                    const done = st.s2Done.has(item.id);
+                                    return `
+                                        <div class="p-4 rounded-3xl border-2 text-right transition card-3d ${done ? 'border-emerald-400 bg-emerald-50/50' : 'border-sky-200 bg-sky-50/40'}">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <button type="button" data-action="s2-click" data-id="${item.id}" class="flex-1 flex items-center gap-3 text-right">
+                                                    <span class="text-4xl">${item.icon}</span>
+                                                    <div>
+                                                        <div class="font-display font-black text-base sm:text-lg text-slate-900">${item.label}</div>
+                                                        <div class="text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-500'}">${done ? '✓ تم الكشف' : 'اضغط للكشف'}</div>
+                                                    </div>
+                                                </button>
+                                                <button type="button" data-action="speak" data-text="${item.speak}"
+                                                    class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-white border-2 border-sky-200 hover:bg-sky-100 text-sky-800 shrink-0">
+                                                    🔊 اسمع
+                                                </button>
+                                            </div>
+                                            ${done ? `
+                                                <div class="flex flex-wrap gap-2 mt-3 pt-2 border-t border-emerald-200/70">
+                                                    ${item.tags.map(t => `<span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-emerald-300 text-emerald-900">${t}</span>`).join('')}
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100">
+                                <button type="button" data-action="go-stage" data-stage="0" class="px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100">→ السابق</button>
+                                <button type="button" data-action="go-stage" data-stage="2" ${!allDone ? 'disabled' : ''}
+                                    class="px-6 py-3 rounded-2xl font-display font-black text-sm sm:text-base transition ${allDone ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                                    التالي: العلاقات ←
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (currentStage === 2) {
+                    const allDone = Object.keys(st.s3Solved).length === tp.stage3.items.length;
+                    container.innerHTML = `
+                        <div class="bg-white/95 rounded-3xl border-2 border-indigo-200 p-5 sm:p-6 shadow-sm space-y-5">
+                            <div>
+                                <h3 class="font-display font-black text-lg sm:text-xl text-indigo-900">3. العلاقات والاكتشاف</h3>
+                                <p class="text-sm text-slate-600 font-bold">${tp.stage3.prompt}</p>
+                            </div>
+                            <div class="space-y-3.5">
+                                ${tp.stage3.items.map(p => {
+                                    const solved = !!st.s3Solved[p.id];
+                                    return `
+                                        <div id="s3-${p.id}" class="p-4 rounded-3xl border-2 transition ${solved ? 'border-emerald-400 bg-emerald-50/60' : 'border-sky-200 bg-sky-50/40'}">
+                                            <div class="font-display font-extrabold text-base sm:text-lg text-slate-900 mb-3">
+                                                ${solved ? `<span class="text-emerald-700">✓ ${p.res}</span>` : p.q}
+                                            </div>
+                                            ${!solved ? `
+                                                <div class="flex flex-wrap gap-2.5">
+                                                    ${p.options.map((opt, idx) => `
+                                                        <button type="button" data-action="s3-check" data-id="${p.id}" data-idx="${idx}"
+                                                            class="card-3d px-5 py-2.5 rounded-2xl text-sm sm:text-base font-display font-bold bg-white border-2 border-sky-200 hover:border-orange-400 hover:text-orange-700 transition">
+                                                            ${opt}
+                                                        </button>
+                                                    `).join('')}
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            ${allDone ? `
+                                <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 border-2 border-amber-300 stage-enter">
+                                    <div class="font-display font-black text-emerald-900 text-base mb-1">💡 ${tp.stage3.ruleTitle}</div>
+                                    <p class="text-sm sm:text-base text-slate-800 font-bold">${tp.stage3.ruleBody}</p>
+                                </div>
+                            ` : ''}
+                            <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100">
+                                <button type="button" data-action="go-stage" data-stage="1" class="px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100">→ السابق</button>
+                                <button type="button" data-action="go-stage" data-stage="3" ${!allDone ? 'disabled' : ''}
+                                    class="px-6 py-3 rounded-2xl font-display font-black text-sm sm:text-base transition ${allDone ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                                    التالي: التطبيق واللعب 🎮 ←
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (currentStage === 3) {
+                    const q = tp.stage4;
+                    container.innerHTML = `
+                        <div class="bg-white/95 rounded-3xl border-2 border-orange-200 p-5 sm:p-6 shadow-sm space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-display font-black text-lg sm:text-xl text-orange-900">4. التطبيق واللعب 🎮</h3>
+                                    <p class="text-sm text-slate-600 font-bold">اختر الإجابة الصحيحة لتربح النجمة الذهبية!</p>
+                                </div>
+                                <button type="button" data-action="speak" data-text="${q.prompt}"
+                                    class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-sky-50 border-2 border-sky-200 hover:bg-sky-100 text-sky-800">
+                                    🔊 اسمع السؤال
+                                </button>
+                            </div>
+                            <div id="s4-box" class="p-5 rounded-3xl border-2 ${st.s4Done ? 'border-emerald-400 bg-emerald-50/50' : 'border-orange-200 bg-orange-50/30'}">
+                                <p class="font-display font-black text-lg sm:text-xl text-slate-900 mb-4">${q.prompt}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    ${q.options.map((opt, idx) => {
+                                        const isAns = st.s4Done && opt === q.ans;
+                                        return `
+                                            <button type="button" data-action="s4-check" data-idx="${idx}" ${st.s4Done ? 'disabled' : ''}
+                                                class="card-3d p-4 rounded-2xl border-2 text-base font-display font-black transition text-center
+                                                ${isAns ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white border-sky-200 text-slate-800 hover:border-orange-400'}">
+                                                ${opt}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                                ${st.s4Done ? `<p class="text-sm sm:text-base font-display font-bold text-emerald-700 mt-4 text-center">🎉 ${q.feedback}</p>` : ''}
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100">
+                                <button type="button" data-action="go-stage" data-stage="2" class="px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100">→ السابق</button>
+                                <button type="button" data-action="finish-topic" ${!st.s4Done ? 'disabled' : ''}
+                                    class="px-6 py-3 rounded-2xl font-display font-black text-sm sm:text-base transition ${st.s4Done ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-md' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                                    احصل على النجوم! 🌟
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const acc = st.s4FirstAttemptRight === true ? '100%' : (st.s4FirstAttemptRight === false ? '50%' : '—');
+                    container.innerHTML = `
+                        <div class="bg-gradient-to-br from-amber-50 via-white to-emerald-50 rounded-3xl border-4 border-amber-300 p-7 text-center space-y-4 shadow-md stage-enter">
+                            <div class="text-6xl bounce-soft">🌟🏆🌟</div>
+                            <h3 class="font-display font-black text-2xl text-sky-900">برافو يا بطل! أحسنت جداً!</h3>
+                            <p class="text-base text-slate-700 font-bold">${tr.name} — <strong>${tp.title}</strong></p>
+                            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                                <div class="bg-white rounded-2xl p-3 border-2 border-amber-200">
+                                    <div class="text-xs text-amber-700 font-bold">النجوم</div>
+                                    <div class="font-display font-black text-2xl text-amber-600">${'⭐'.repeat(Math.min(3, Math.max(1, st.stars)))}</div>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border-2 border-emerald-200">
+                                    <div class="text-xs text-emerald-700 font-bold">الدقة</div>
+                                    <div class="font-display font-black text-2xl text-emerald-700">${acc}</div>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border-2 border-sky-200">
+                                    <div class="text-xs text-sky-700 font-bold">الوقت</div>
+                                    <div class="font-mono font-bold text-xl text-sky-800">${formatTime(st.timeMs)}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                                <button type="button" data-action="restart-topic" class="px-5 py-3 rounded-2xl bg-white border-2 border-sky-200 hover:bg-sky-50 text-sky-800 font-display font-bold text-sm">إعادة الدرس 🔁</button>
+                                <button type="button" data-action="open-researcher" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md">لوحة المعلم (CSV) 📊</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // Teacher / Researcher Analytics
+            function updateResearcherDashboard() {
+                let completedCount = 0;
+                let totalStars = 0;
+                let totalAttempts = 0;
+                let accSum = 0;
+                let accCount = 0;
+                const rows = [];
+
+                TRACKS.forEach(tr => {
+                    tr.topics.forEach(tp => {
+                        const st = getTopicState(tp.id);
+                        if (!st) return;
+                        if (st.completed) completedCount++;
+                        totalStars += st.stars;
+                        totalAttempts += st.attempts;
+                        if (st.s4FirstAttemptRight !== null) {
+                            accSum += st.s4FirstAttemptRight ? 100 : 0;
+                            accCount++;
+                        }
+                        rows.push(`
+                            <tr class="${tp.id === activeTopicId ? 'bg-sky-50/70 font-bold' : ''}">
+                                <td class="p-2.5 whitespace-nowrap">${st.studentName || '—'}</td>
+                                <td class="p-2.5 whitespace-nowrap">${st.studentClass || '—'}</td>
+                                <td class="p-2.5 whitespace-nowrap">${tr.name}</td>
+                                <td class="p-2.5 whitespace-nowrap">${tp.title}</td>
+                                <td class="p-2.5 font-mono">${Math.round(st.timeMs / 1000)}</td>
+                                <td class="p-2.5 font-mono">${st.attempts}</td>
+                                <td class="p-2.5 font-bold ${st.s4FirstAttemptRight === true ? 'text-emerald-700' : st.s4FirstAttemptRight === false ? 'text-amber-700' : 'text-slate-400'}">
+                                    ${st.s4FirstAttemptRight === true ? '100%' : st.s4FirstAttemptRight === false ? '50%' : '—'}
+                                </td>
+                                <td class="p-2.5 font-bold text-amber-600">${st.stars > 0 ? '⭐ ' + st.stars : '0'}</td>
+                                <td class="p-2.5">
+                                    ${st.completed
+                                        ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800">مكتمل</span>'
+                                        : st.attempts > 0
+                                            ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800">جاري</span>'
+                                            : '<span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-400">لم يبدأ</span>'}
+                                </td>
+                            </tr>
+                        `);
+                    });
+                });
+
+                document.getElementById('kpi-completed').textContent = completedCount;
+                document.getElementById('kpi-stars').textContent = totalStars;
+                document.getElementById('kpi-accuracy').textContent = accCount > 0 ? `${Math.round(accSum / accCount)}%` : '—';
+                document.getElementById('kpi-attempts').textContent = totalAttempts;
+                document.getElementById('analytics-table-body').innerHTML = rows.join('');
+            }
+
+            function exportCSV() {
+                const headers = ['الاسم واللقب', 'القسم', 'المسار', 'الدرس', 'الزمن (ث)', 'المحاولات', 'الأخطاء', 'الدقة (%)', 'النجوم', 'مكتمل'];
+                const lines = [];
+                TRACKS.forEach(tr => {
+                    tr.topics.forEach(tp => {
+                        const st = getTopicState(tp.id);
+                        if (!st) return;
+                        lines.push([
+                            `"${(st.studentName || '').replace(/"/g, '""')}"`,
+                            `"${(st.studentClass || '').replace(/"/g, '""')}"`,
+                            `"${tr.name}"`,
+                            `"${tp.title}"`,
+                            Math.round(st.timeMs / 1000),
+                            st.attempts,
+                            st.errors,
+                            st.s4FirstAttemptRight === true ? '100' : (st.s4FirstAttemptRight === false ? '50' : ''),
+                            st.stars,
+                            st.completed ? 'نعم' : 'لا'
+                        ].join(','));
+                    });
+                });
+                const csv = '\uFEFF' + headers.join(',') + '\n' + lines.join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ISMIA_Junior_analytics_${new Date().toISOString().slice(0, 10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function selectTrack(trackId) {
+                pauseCurrentTimer();
+                activeTrackId = trackId;
+                activeTopicId = getActiveTrack().topics[0].id;
+                currentStage = 0;
+                hideFeedback();
+                renderTrackTabs();
+                renderTopicPills();
+                renderStepper();
+                renderStage();
+                startTimerLoop();
+            }
+
+            function selectTopic(topicId) {
+                pauseCurrentTimer();
+                activeTopicId = topicId;
+                currentStage = 0;
+                hideFeedback();
+                renderTopicPills();
+                renderStepper();
+                renderStage();
+                startTimerLoop();
+            }
+
+            function goToStage(idx) {
+                currentStage = idx;
+                hideFeedback();
+                renderStepper();
+                renderStage();
+            }
+
+            // Initialize App
+            window.addEventListener('DOMContentLoaded', () => {
+                loadStudentInfo();
+                initSessionState();
+
+                const studentModal = document.getElementById('student-modal');
+                const studentForm = document.getElementById('student-form');
+                const inputFullName = document.getElementById('input-full-name');
+                const inputClass = document.getElementById('input-student-class');
+                const studentError = document.getElementById('student-error');
+                const btnCloseStudent = document.getElementById('btn-close-student');
+
+                const openStudent = (allowClose) => {
+                    inputFullName.value = studentInfo.fullName;
+                    inputClass.value = studentInfo.studentClass;
+                    studentError.classList.add('hidden');
+                    btnCloseStudent.classList.toggle('hidden', !allowClose && !studentInfo.fullName);
+                    studentModal.classList.remove('hidden');
+                    inputFullName.focus();
+                };
+                const closeStudent = () => {
+                    if (!studentInfo.fullName || !studentInfo.studentClass) return;
+                    studentModal.classList.add('hidden');
+                };
+
+                document.getElementById('btn-open-student').addEventListener('click', () => openStudent(true));
+                btnCloseStudent.addEventListener('click', closeStudent);
+                studentModal.addEventListener('click', e => { if (e.target === studentModal) closeStudent(); });
+
+                studentForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const fullName = inputFullName.value.trim();
+                    const studentClass = inputClass.value.trim();
+                    if (!fullName || !studentClass) {
+                        studentError.classList.remove('hidden');
+                        return;
+                    }
+                    studentError.classList.add('hidden');
+                    saveStudentInfo(fullName, studentClass);
+                    studentModal.classList.add('hidden');
+                    showFeedback(`أهلاً بك يا ${studentInfo.fullName}! هيا نسمّي ونلعب معاً!`, 'success');
+                });
+
+                document.getElementById('btn-switch-student').addEventListener('click', () => {
+                    inputFullName.value = '';
+                    inputClass.value = '';
+                    studentError.classList.add('hidden');
+                    inputFullName.focus();
+                });
+
+                const aboutModal = document.getElementById('about-modal');
+                const researcherModal = document.getElementById('researcher-modal');
+
+                document.getElementById('btn-open-about').addEventListener('click', () => aboutModal.classList.remove('hidden'));
+                document.getElementById('btn-close-about').addEventListener('click', () => aboutModal.classList.add('hidden'));
+                aboutModal.addEventListener('click', e => { if (e.target === aboutModal) aboutModal.classList.add('hidden'); });
+
+                const openResearcher = () => {
+                    updateResearcherDashboard();
+                    researcherModal.classList.remove('hidden');
+                };
+                document.getElementById('btn-open-researcher').addEventListener('click', openResearcher);
+                document.getElementById('btn-close-researcher').addEventListener('click', () => researcherModal.classList.add('hidden'));
+                researcherModal.addEventListener('click', e => { if (e.target === researcherModal) researcherModal.classList.add('hidden'); });
+
+                document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+                document.getElementById('btn-reset-all').addEventListener('click', () => {
+                    Object.keys(sessionState).forEach(k => delete sessionState[k]);
+                    initSessionState();
+                    currentStage = 0;
+                    updateHeaderStars();
+                    hideFeedback();
+                    renderTopicPills();
+                    renderStepper();
+                    renderStage();
+                    updateResearcherDashboard();
+                    startTimerLoop();
+                });
+
+                document.getElementById('track-tabs').addEventListener('click', e => {
+                    const btn = e.target.closest('[data-action="select-track"]');
+                    if (btn) selectTrack(btn.dataset.trackId);
+                });
+
+                document.getElementById('topic-pills').addEventListener('click', e => {
+                    const btn = e.target.closest('[data-action="select-topic"]');
+                    if (btn) selectTopic(btn.dataset.topicId);
+                });
+
+                document.getElementById('stage-stepper').addEventListener('click', e => {
+                    const btn = e.target.closest('[data-action="go-stage"]');
+                    if (btn && !btn.disabled) goToStage(Number(btn.dataset.stage));
+                });
+
+                document.getElementById('stage-container').addEventListener('click', e => {
+                    const speakBtn = e.target.closest('[data-action="speak"]');
+                    if (speakBtn) {
+                        speakArabic(speakBtn.dataset.text);
+                        return;
+                    }
+
+                    const tp = getActiveTopic();
+                    const st = getTopicState(tp.id);
+
+                    const s1Btn = e.target.closest('[data-action="s1-click"]');
+                    if (s1Btn) {
+                        const item = tp.stage1.find(x => x.id === s1Btn.dataset.id);
+                        if (item) speakArabic(item.label);
+                        if (!st.s1Done.has(s1Btn.dataset.id)) {
+                            st.s1Done.add(s1Btn.dataset.id);
+                            st.attempts++;
+                            if (st.s1Done.size === tp.stage1.length) {
+                                showFeedback('ممتاز! عرفتَ كل الكلمات! 🌟', 'success');
+                            }
+                            renderStepper();
+                            renderStage();
+                        }
+                        return;
+                    }
+
+                    const s2Btn = e.target.closest('[data-action="s2-click"]');
+                    if (s2Btn) {
+                        const item = tp.stage2.find(x => x.id === s2Btn.dataset.id);
+                        if (item) speakArabic(item.speak);
+                        if (!st.s2Done.has(s2Btn.dataset.id)) {
+                            st.s2Done.add(s2Btn.dataset.id);
+                            st.attempts++;
+                            if (st.s2Done.size === tp.stage2.length) {
+                                showFeedback('رائع! اكتشفت كل الأصوات والمعاني! 🎉', 'success');
+                            }
+                            renderStepper();
+                            renderStage();
+                        }
+                        return;
+                    }
+
+                    const s3Btn = e.target.closest('[data-action="s3-check"]');
+                    if (s3Btn) {
+                        const item = tp.stage3.items.find(x => x.id === s3Btn.dataset.id);
+                        const chosen = item.options[Number(s3Btn.dataset.idx)];
+                        st.attempts++;
+                        if (chosen === item.ans) {
+                            st.s3Solved[item.id] = true;
+                            speakArabic('أحسنت');
+                            if (Object.keys(st.s3Solved).length === tp.stage3.items.length) {
+                                showFeedback('يا بطل! اكتشفت القاعدة بنجاح! 💡', 'success');
+                            } else {
+                                hideFeedback();
+                            }
+                            renderStepper();
+                            renderStage();
+                        } else {
+                            st.errors++;
+                            const box = document.getElementById(`s3-${item.id}`);
+                            if (box) {
+                                box.classList.remove('shake', 'border-red-400');
+                                void box.offsetWidth;
+                                box.classList.add('shake', 'border-red-400');
+                                setTimeout(() => box.classList.remove('border-red-400'), 700);
+                            }
+                            showFeedback('حاول مرة أخرى يا بطل، أنت تستطيع!', 'hint');
+                        }
+                        return;
+                    }
+
+                    const s4Btn = e.target.closest('[data-action="s4-check"]');
+                    if (s4Btn && !s4Btn.disabled) {
+                        const chosen = tp.stage4.options[Number(s4Btn.dataset.idx)];
+                        st.attempts++;
+                        if (chosen === tp.stage4.ans) {
+                            if (st.s4FirstAttemptRight === null) st.s4FirstAttemptRight = true;
+                            st.s4Done = true;
+                            if (tp.stage4.speak) speakArabic(tp.stage4.speak);
+                            showFeedback('برافو! إجابة صحيحة مئة بالمئة! ⭐', 'success');
+                            renderStepper();
+                            renderStage();
+                        } else {
+                            if (st.s4FirstAttemptRight === null) st.s4FirstAttemptRight = false;
+                            st.errors++;
+                            const box = document.getElementById('s4-box');
+                            if (box) {
+                                box.classList.remove('shake', 'border-red-400');
+                                void box.offsetWidth;
+                                box.classList.add('shake', 'border-red-400');
+                                setTimeout(() => box.classList.remove('border-red-400'), 700);
+                            }
+                            showFeedback('قرّبت! جرّب الخيار الصحيح يا ذكي.', 'hint');
+                        }
+                        return;
+                    }
+
+                    const navBtn = e.target.closest('[data-action="go-stage"]');
+                    if (navBtn && !navBtn.disabled) {
+                        goToStage(Number(navBtn.dataset.stage));
+                        return;
+                    }
+
+                    const finishBtn = e.target.closest('[data-action="finish-topic"]');
+                    if (finishBtn && !finishBtn.disabled) {
+                        pauseCurrentTimer();
+                        if (!st.completed) {
+                            st.completed = true;
+                            st.stars = st.s4FirstAttemptRight ? 3 : 2;
+                            updateHeaderStars();
+                        }
+                        speakArabic('أحسنت يا بطل! حصلت على النجوم!');
+                        renderTopicPills();
+                        goToStage(4);
+                        return;
+                    }
+
+                    const restartBtn = e.target.closest('[data-action="restart-topic"]');
+                    if (restartBtn) {
+                        sessionState[tp.id] = createTopicState(getActiveTrack().name, tp.title);
+                        updateHeaderStars();
+                        renderTopicPills();
+                        goToStage(0);
+                        startTimerLoop();
+                        return;
+                    }
+
+                    const openResBtn = e.target.closest('[data-action="open-researcher"]');
+                    if (openResBtn) openResearcher();
+                });
+
+                renderTrackTabs();
+                renderTopicPills();
+                renderStepper();
+                renderStage();
+                updateHeaderStars();
+                startTimerLoop();
+
+                if (!studentInfo.fullName || !studentInfo.studentClass) {
+                    openStudent(false);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
